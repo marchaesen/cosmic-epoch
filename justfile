@@ -29,11 +29,15 @@ build:
     {{ just }} cosmic-term/build-release
     {{ just }} cosmic-viewer/build-release
     {{ make }} -C cosmic-wallpapers all
-    {{ make }} -C cosmic-workspaces-epoch all
+    cd cosmic-workspaces-epoch && {{ just }} build-release
     {{ just }} pop-launcher/build-release
-    cd xdg-desktop-portal-cosmic && {{ just }} debug=0
+    cd xdg-desktop-portal-cosmic && {{ just }} build-release
+    {{ just }} tweaks/build-release
+    {{ just }} clipboard-manager/build-release
+    {{ make }} -C system76-power all
+    {{ just }} cedilla/build-release
 
-install rootdir="" prefix="/usr/local": build
+install rootdir="" prefix="/usr": build
     {{ just }} rootdir={{rootdir}} prefix={{prefix}} cosmic-applets/install
     {{ just }} rootdir={{rootdir}} prefix={{prefix}} cosmic-app-library/install
     {{ just }} rootdir={{rootdir}} prefix={{prefix}} cosmic-bg/install
@@ -60,9 +64,13 @@ install rootdir="" prefix="/usr/local": build
     {{ just }} rootdir={{rootdir}} prefix={{prefix}} cosmic-term/install
     {{ just }} rootdir={{rootdir}} prefix={{prefix}} cosmic-viewer/install
     {{ make }} -C cosmic-wallpapers install DESTDIR={{rootdir}} prefix={{prefix}}
-    {{ make }} -C cosmic-workspaces-epoch install DESTDIR={{rootdir}} prefix={{prefix}}
-    {{ just }} rootdir={{rootdir}} pop-launcher/install
+    {{ just }} rootdir={{rootdir}} prefix={{prefix}} cosmic-workspaces-epoch/install
+    {{ just }} rootdir={{rootdir}} prefix={{prefix}} pop-launcher/install
     cd xdg-desktop-portal-cosmic && {{ just }} rootdir={{rootdir}} prefix={{prefix}} install
+    {{ just }} rootdir={{rootdir}} prefix={{prefix}} tweaks/install
+    {{ just }} rootdir={{rootdir}} prefix={{prefix}} clipboard-manager/install
+    {{ make }} -C system76-power install DESTDIR={{rootdir}} prefix={{prefix}}
+    {{ just }} rootdir={{rootdir}} prefix={{prefix}} cedilla/install
 
 _mkdir dir:
    mkdir -p dir
@@ -108,3 +116,7 @@ clean:
     rm -rf cosmic-workspaces-epoch/target
     {{ just }} pop-launcher/clean
     rm -rf xdg-desktop-portal-cosmic/target
+    {{ just }} tweaks/clean
+    {{ just }} clipboard-manager/clean
+    {{ make }} -C system76-power/clean
+    {{ just }} cedilla/clean

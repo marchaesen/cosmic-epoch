@@ -1,0 +1,24 @@
+[package]
+name = "default-schema-gen"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Regenerates cosmic-settings default_schema keys from the upstream Rust defaults"
+
+[[bin]]
+name = "gen-theme"
+path = "src/bin/theme.rs"
+
+[[bin]]
+name = "gen-comp"
+path = "src/bin/comp.rs"
+
+[dependencies]
+cosmic-theme = { path = "../../libcosmic/cosmic-theme" }
+cosmic-comp-config = { path = "../../cosmic-comp/cosmic-comp-config" }
+ron = "0.12"
+serde = { version = "1", features = ["derive"] }
+
+# Standalone crate: the superproject has no root Cargo.toml, and this must not be
+# absorbed into any submodule workspace.
+[workspace]

@@ -122,3 +122,22 @@
 	path = cosmic-viewer
 	url = https://github.com/pop-os/cosmic-viewer.git
 	branch = master
+[submodule "tweaks"]
+	path = tweaks
+	url = https://github.com/cosmic-utils/tweaks.git
+[submodule "clipboard-manager"]
+	path = clipboard-manager
+	url = https://github.com/cosmic-utils/clipboard-manager.git
+[submodule "system76-power"]
+	path = system76-power
+	url = https://github.com/pop-os/system76-power.git
+[submodule "libcosmic"]
+	path = libcosmic
+	url = https://github.com/pop-os/libcosmic.git 
+[submodule "cedilla"]
+	path = cedilla
+	url = https://github.com/mariinkys/cedilla.git
+[submodule "cosmic-theme-editor"]
+	path = cosmic-theme-editor
+	url = https://github.com/pop-os/cosmic-theme-editor
+	branch = master

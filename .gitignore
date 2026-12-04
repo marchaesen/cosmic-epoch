@@ -1,3 +1,4 @@
 .vscode
 cosmic-sysext
 *_build
+.atl
